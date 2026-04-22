@@ -100,8 +100,8 @@ public class RoomsController : ControllerBase
 
         if (room is null)
             return NotFound($"Room with id {id} not found");
-
-        rooms.Remove(room);
+        if (DataClass.Reservations.Any(r => r.Id == id))
+            return Conflict("Room has reservations");
 
         return NoContent();
     }
