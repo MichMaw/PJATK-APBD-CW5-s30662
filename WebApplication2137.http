@@ -1,6 +1,86 @@
-@WebApplication2137_HostAddress = http://localhost:5296
+GET http://localhost:5296/api/rooms
 
-GET {{WebApplication2137_HostAddress}}/weatherforecast/
-Accept: application/json
+### GETTY room
+GET http://localhost:5296/api/rooms/1
 
 ###
+GET http://localhost:5296/api/rooms/999
+
+###
+GET http://localhost:5296/api/rooms?minCapacity=20&hasProjector=true&activeOnly=true
+
+
+###
+GET http://localhost:5296/api/rooms/building/A
+###
+POST http://localhost:5296/api/rooms
+Content-Type: application/json
+
+{
+  "name": "Lab 101",
+  "buildingCode": "A",
+  "floor": 1,
+  "capacity": 25,
+  "hasProjector": true,
+  "isActive": true
+}
+###
+PUT http://localhost:5296/api/rooms/1
+Content-Type: application/json
+
+{
+  "name": "Updated Room",
+  "buildingCode": "A",
+  "floor": 2,
+  "capacity": 30,
+  "hasProjector": false,
+  "isActive": true
+}
+###
+DELETE http://localhost:5296/api/rooms/1
+
+###
+GET http://localhost:5296/api/reservations
+###
+GET http://localhost:5296/api/reservations/1
+###
+GET http://localhost:5296/api/reservations?status=confirmed&roomId=1
+###
+POST http://localhost:5296/api/reservations
+Content-Type: application/json
+
+{
+  "roomId": 1,
+  "organizerName": "Jan Kowalski",
+  "topic": "C# Basics",
+  "date": "2026-05-10",
+  "startTime": "10:00:00",
+  "endTime": "12:00:00",
+  "status": "confirmed"
+}
+###
+POST http://localhost:5296/api/reservations
+Content-Type: application/json
+
+{
+  "roomId": 3,
+  "organizerName": "Test",
+  "topic": "Inactive room test",
+  "date": "2026-05-10",
+  "startTime": "10:00:00",
+  "endTime": "12:00:00",
+  "status": "confirmed"
+}
+### rezerwacja konflikt JEEEEEEEEEEEST DZIALA note: była zła nazwa klasy w rezerwacji ReservationController a nie ReservationsController
+POST http://localhost:5296/api/reservations
+Content-Type: application/json
+
+{
+  "roomId": 1,
+  "organizerName": "Conflict Test",
+  "topic": "Overlap",
+  "date": "2026-05-10",
+  "startTime": "11:00:00",
+  "endTime": "13:00:00",
+  "status": "confirmed"
+}
